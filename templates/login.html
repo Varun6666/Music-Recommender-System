@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>Login</h2>
+  <form action="/login" method="post">
+    <input type="text" name="pid" placeholder="Enter your Playlist ID" required>
+    <button type="submit">Login</button>
+  </form>
+  <p>New user? <a href="/signup">Create a playlist</a></p>
+</body>
+</html>

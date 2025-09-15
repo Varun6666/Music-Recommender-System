@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recommendations</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>Recommended Songs</h2>
+
+  {% if response_time %}
+    <p><strong>Generated in:</strong> {{ response_time }} seconds</p>
+  {% endif %}
+
+  <ul>
+    {% for track in recommendations %}
+      <li>{{ track.track_name }} – {{ track.artist_name }}</li>
+    {% endfor %}
+  </ul>
+
+  <a href="/home?pid={{ pid }}">← Back to Playlist</a>
+</body>
+</html>

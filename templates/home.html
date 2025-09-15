@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Playlist</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>Your Playlist (PID: {{ pid }})</h2>
+
+  <h3>Tracks</h3>
+  {% if playlist %}
+    <ul>
+      {% for track in playlist %}
+        <li>{{ track.track_name }} – {{ track.artist_name }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No tracks yet.</p>
+  {% endif %}
+
+  <h3>Search Songs</h3>
+  <form action="/search" method="post">
+    <input type="hidden" name="pid" value="{{ pid }}">
+    <input type="text" name="query" placeholder="Song or Artist" required>
+    <button type="submit">Search</button>
+  </form>
+
+  {% if results %}
+    <h4>Search Results</h4>
+    <ul>
+      {% for song in results %}
+        <li>
+          {{ song.track_name }} – {{ song.artist_name }}
+          <form action="/subscribe" method="post" style="display:inline;">
+            <input type="hidden" name="pid" value="{{ pid }}">
+            <input type="hidden" name="track_uri" value="{{ song.track_uri }}">
+            <button type="submit">Subscribe</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <form action="/recommend" method="post">
+    <input type="hidden" name="pid" value="{{ pid }}">
+    <button type="submit">Get Recommendations</button>
+  </form>
+  <form action="/mood" method="post">
+    <input type="hidden" name="pid" value="{{ pid }}">
+    <button type="submit">Detect Playlist Mood</button>
+  </form>
+</body>
+</html>
